@@ -13,20 +13,29 @@ const Donate: Component = () => {
       <div class="container">
         <h2>Donate</h2>
         <p>
-          Stanislaus Humanists runs on its members and donors. Gifts pay for meeting
-          space, events and outreach in the Central Valley.
+          Stanislaus Humanists runs on its members and donors. Your donations pay for
+          our events and outreach in the Central Valley.
         </p>
         <DonationProgress />
+        {/* Two columns: the button with its note, and the QR code with its
+            caption. They stack on a phone. */}
         <div class={styles.donateOptions}>
-          <a
-            class={styles.donateButton}
-            href={zeffyCampaign.zeffyFormUrl}
-            target="_blank"
-            rel="noopener"
-          >
-            Become a member on Zeffy
-          </a>
+          <div class={styles.donateLinkColumn}>
+            <p class={styles.donateNote}>
+              Donations are handled by Zeffy on its website, which will open in a new
+              tab.
+            </p>
+            <a
+              class={styles.donateButton}
+              href={zeffyCampaign.zeffyFormUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              Donate
+            </a>
+          </div>
           <figure class={styles.qrCode}>
+            <figcaption>Or scan with your phone's camera</figcaption>
             <img
               src={zeffyCampaign.qrCodeImageUrl}
               alt="QR code that opens our Zeffy membership form"
@@ -34,14 +43,8 @@ const Donate: Component = () => {
               height="160"
               loading="lazy"
             />
-            <figcaption>Or scan with your phone's camera</figcaption>
           </figure>
         </div>
-        <p class={styles.donateNote}>
-          Donations are handled by Zeffy, which opens in a new tab. Zeffy is free for
-          us; at checkout it asks you for an optional tip to Zeffy, which you can set
-          to $0.
-        </p>
       </div>
     </section>
   );
