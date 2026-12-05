@@ -4,7 +4,7 @@ import { zeffyCampaign } from '../../../data/zeffyCampaign';
 import styles from './Donate.module.css';
 import DonationProgress from './DonationProgress';
 
-// Integration 1: a plain link to the Zeffy donation page, plus its QR code for
+// Integration 1: a plain link to the Zeffy membership form, plus its QR code for
 // flyers and the sign-in table.
 // Integration 3: live progress toward the campaign's goal above them.
 const Donate: Component = () => {
@@ -20,16 +20,16 @@ const Donate: Component = () => {
         <div class={styles.donateOptions}>
           <a
             class={styles.donateButton}
-            href={zeffyCampaign.donationFormUrl}
+            href={zeffyCampaign.zeffyFormUrl}
             target="_blank"
             rel="noopener"
           >
-            Donate on Zeffy
+            Become a member on Zeffy
           </a>
           <figure class={styles.qrCode}>
             <img
               src={zeffyCampaign.qrCodeImageUrl}
-              alt="QR code that opens our Zeffy donation page"
+              alt="QR code that opens our Zeffy membership form"
               width="160"
               height="160"
               loading="lazy"
