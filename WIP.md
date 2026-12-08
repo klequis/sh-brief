@@ -25,6 +25,7 @@ Via):
   campaign ("Text Campaign" is the test one and takes real money), confirm
   the wording and the latest-gifts list, then say when to merge into `main`.
   See `~/P/sh-brief-doc/zeffy/zeffy-integration-remaining-work.md`.
+- Review the Zeffy vs Givebutter comparison (added 2026-12-07): `~/P/sh-brief-doc/payment-system/payment-systems-comparison/zeffy-vs-givebutter.md`
 
 ## In progress
 
@@ -38,6 +39,7 @@ Via):
   Zeffy API (`feat/zeffy-integration_3`). All three branches and their
   preview URLs are kept. Waiting on Carl before the merge into `main`. See
   `~/P/sh-brief-doc/zeffy/zeffy-integration-remaining-work.md`.
+- Join, renew and donate (added 2026-12-07, not started): the old site has Join, Renew and Donate. Find out how much of that can be reproduced with Zeffy, and maybe with GiveButter. Mockups of a Join or "Become a member" button stacked above Donate in the Donate section are in `~/P/sh-brief-doc/payment-system/join(member)-and-donate-buttons/`.
 
 ---
 
