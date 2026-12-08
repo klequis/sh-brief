@@ -1,9 +1,10 @@
 /**
- * The site's only server code.
+ * The site's only server code: a daily rebuild (see scheduled below) and the
+ * /api/events route.
  *
- * Exists because Meetup serves the iCal feed with no Access-Control-Allow-Origin
- * header, so the browser cannot fetch it directly. This route fetches it
- * server-side and hands back JSON.
+ * The route exists because Meetup serves the iCal feed with no
+ * Access-Control-Allow-Origin header, so the browser cannot fetch it directly.
+ * It fetches the feed server-side and hands back JSON.
  *
  * Everything else is static. assets.run_worker_first is deliberately unset in
  * wrangler.jsonc, so Cloudflare serves any request matching a built file
@@ -21,9 +22,50 @@ interface Env {
   // declares globals that clash with the DOM types the Solid app compiles
   // against, and this tsconfig is shared by both.
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /**
+   * The Workers Builds deploy hook for the main branch (Settings > Builds >
+   * Deploy Hooks). Set with
+   * `pnpm wrangler secret put DAILY_REBUILD_DEPLOY_HOOK_URL`. Anyone holding the
+   * URL can start a build, so it is a secret, not a var.
+   */
+  DAILY_REBUILD_DEPLOY_HOOK_URL?: string;
+}
+
+/**
+ * Starts a production build so the prerendered events, and their Event
+ * JSON-LD, are never more than a day old. Visitors get the live list from
+ * /api/events, but crawlers and link unfurlers read the HTML baked at build
+ * time, which otherwise only changes when someone pushes to main.
+ */
+async function triggerDailyRebuild(deployHookUrl: string | undefined): Promise<void> {
+  if (!deployHookUrl) {
+    console.error('daily rebuild skipped: DAILY_REBUILD_DEPLOY_HOOK_URL is not set');
+    return;
+  }
+
+  const response = await fetch(deployHookUrl, {
+    method: 'POST',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+
+  if (!response.ok) {
+    // Thrown so the run shows as failed in the Worker's cron event log.
+    throw new Error(`daily rebuild: deploy hook returned HTTP ${response.status}`);
+  }
+
+  console.log('daily rebuild: build started');
 }
 
 export default {
+  // Schedule is in wrangler.jsonc, under triggers.crons.
+  async scheduled(
+    _controller: unknown,
+    env: Env,
+    ctx: { waitUntil(promise: Promise<unknown>): void },
+  ): Promise<void> {
+    ctx.waitUntil(triggerDailyRebuild(env.DAILY_REBUILD_DEPLOY_HOOK_URL));
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 

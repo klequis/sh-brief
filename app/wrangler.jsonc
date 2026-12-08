@@ -12,6 +12,11 @@
   // sends X-Robots-Tag: noindex on those, so they were never the problem.
   "workers_dev": false,
   "preview_urls": true,
+  // Daily rebuild: the Worker's scheduled handler calls the main branch's
+  // deploy hook, so the events baked into the HTML for crawlers refresh every
+  // day rather than only when someone pushes to main. Cron times are UTC:
+  // 11:00 UTC is 3 am Pacific in winter, 4 am in summer.
+  "triggers": { "crons": ["0 11 * * *"] },
   // The Worker exists only for /api/events; see src/worker/index.ts.
   "main": "./src/worker/index.ts",
   "assets": {
