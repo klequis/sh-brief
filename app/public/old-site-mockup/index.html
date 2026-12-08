@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Wild Apricot site — mockup (home, Donate, Join)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Condensed&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --sh-blue:#004D93; --sh-blue-light:#5bc0f8; --sh-yellow:#F2C311; --sh-footer:#3a3d42; --sh-gray:#f2f2f4; --text:#333; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Ubuntu, sans-serif; color:var(--text); background:#fff; font-size:15px; line-height:1.5; }
+  a { color:#1d5f9e; }
+  h1,h2,h3 { font-family:"Noto Serif", Georgia, serif; font-weight:400; }
+  .wrap { max-width:1260px; margin:0 auto; }
+
+  /* Mockup-only notes (not part of the old site) */
+  .mock-note { background:#fff4c2; border:2px dashed #c99a00; color:#5a4500; padding:10px 14px; margin:12px auto; max-width:1260px; font-size:14px; }
+  .mock-note b { color:#3d2f00; }
+  .mock-tabs { background:#222; color:#ddd; padding:8px 14px; font-size:13px; }
+  .mock-tabs a { color:#ffd54a; margin-right:14px; }
+
+  /* Header */
+  .site-header { display:flex; align-items:center; padding:18px 0 14px; }
+  .site-header img.logo { width:118px; height:118px; margin-right:62px; }
+  .brand h1 { font-family:Ubuntu, sans-serif; font-weight:700; color:var(--sh-blue); font-size:36px; margin:0; }
+  .brand p { margin:4px 0 0; color:var(--sh-blue); font-size:17px; }
+  .header-right { margin-left:auto; display:flex; align-items:flex-start; gap:30px; }
+  .login-icon { width:46px; height:46px; background:#a7bfcf; display:flex; align-items:center; justify-content:center; }
+  .login-icon svg { width:24px; fill:#fff; }
+  .search-box { border:1px solid #aaa; width:230px; padding:3px 8px; color:#999; font-size:14px; }
+  .search-box::before { content:"\1F50D\FE0E  "; color:#333; }
+  .member-links { text-align:center; margin-top:16px; font-size:14px; }
+
+  /* Menu */
+  .menu { background:var(--sh-blue); height:82px; display:flex; align-items:center; padding-left:14px; }
+  .menu a { font-family:"Ubuntu Condensed", sans-serif; color:#fff; text-decoration:none; font-size:18px; margin-right:27px; text-transform:uppercase; }
+  .menu a.active { color:var(--sh-blue-light); }
+
+  /* Home body */
+  .home-band { background:var(--sh-gray); margin-top:12px; display:grid; grid-template-columns:2fr 1fr; gap:30px; padding:32px 0 0; }
+  .slide { position:relative; }
+  .slide img { width:100%; display:block; }
+  .slide .caption { background:#3b3e44; color:#fff; font-size:14px; padding:6px 20px; }
+  .welcome { padding-right:40px; font-size:14px; }
+  .welcome h2 { margin:0 0 14px; font-size:23px; line-height:1.4; }
+  .welcome h2 b { font-weight:700; }
+  .welcome h3 { font-family:Ubuntu, sans-serif; font-style:italic; font-size:18px; margin:0 0 10px; }
+  .home-lower { background:var(--sh-gray); display:grid; grid-template-columns:2fr 1fr; gap:30px; padding:22px 0 40px; }
+  .home-lower h2 { font-size:28px; margin:0 0 4px; }
+  .news-box { border:1px solid #c9b6d1; background:#f1e8f4; font-family:"Noto Serif", serif; font-size:13px; max-width:625px; margin-left:12px; }
+  .news-box .src { font-weight:700; padding:6px 8px; border-bottom:1px solid #c9b6d1; font-size:14px; }
+  .news-box .item { padding:6px 10px; border-bottom:1px dashed #cdb; color:#444; }
+  .news-box .item b { display:block; color:#333; }
+  .powered-small { font-size:9px; color:#aaa; text-align:right; max-width:637px; }
+
+  /* Inner pages */
+  .breadcrumb { padding:16px 14px; font-size:17px; }
+  .page { display:grid; grid-template-columns:2fr 1fr; gap:40px; padding:10px 30px 50px; }
+  .page h1 { font-size:46px; margin:0 0 20px; }
+  .callout { background:var(--sh-yellow); padding:40px 44px; color:#222; align-self:start; }
+  .callout h3 { color:#fff; font-size:23px; margin:0 0 26px; }
+  .btn { display:inline-block; background:var(--sh-blue); color:#fff; font-family:"Ubuntu Condensed", sans-serif; font-size:17px; padding:12px 22px; border:0; text-decoration:none; cursor:pointer; }
+
+  /* Wild Apricot form styling */
+  .wa-steps { display:flex; gap:0; margin:0 0 22px; font-size:14px; }
+  .wa-steps span { padding:6px 14px; background:#e7eaee; color:#777; margin-right:4px; }
+  .wa-steps span.on { background:var(--sh-blue); color:#fff; }
+  .wa-form { max-width:640px; }
+  .wa-field { display:grid; grid-template-columns:190px 1fr; align-items:center; gap:12px; margin-bottom:12px; }
+  .wa-field label { text-align:right; font-weight:500; font-size:14px; }
+  .wa-field label .req { color:#c00; }
+  .wa-field input, .wa-field textarea, .wa-field select { font:inherit; padding:5px 8px; border:1px solid #aaa; width:100%; }
+  .wa-levels label { display:block; padding:10px 12px; border:1px solid #ddd; margin-bottom:8px; }
+  .wa-levels small { display:block; color:#666; margin-left:24px; }
+  .wa-actions { margin:22px 0 0 202px; display:flex; gap:10px; }
+
+  /* Footer */
+  .footer { background:var(--sh-footer); color:#fff; display:grid; grid-template-columns:2fr 1fr; padding:44px 52px 40px; margin-top:40px; }
+  .footer h4 { color:#aaa; font-size:15px; margin:0 0 22px; text-transform:uppercase; letter-spacing:.3px; }
+  .footer a { color:#fff; font-size:18px; }
+  .footer .sep { color:#777; margin:0 4px; }
+  .footer .copy { color:#888; font-size:11px; margin-top:40px; }
+  .footer .social img { width:56px; height:56px; border-radius:50%; background:#000; margin-right:8px; }
+  .powered { text-align:right; font-size:17px; padding:10px 0; }
+
+  .view { display:none; }
+  .view:target, #home:not(:target) ~ .default { display:block; }
+</style>
+</head>
+<body>
+
+<div class="mock-tabs">MOCKUP — pick a page:
+  <a href="#home">Home</a><a href="#donate">Donate</a><a href="#donate-review">Donate step 2</a><a href="#join">Join step 1</a><a href="#join-form">Join step 2</a><a href="#join-review">Join step 3</a><a href="#renew">Renew</a>
+  <span style="color:#999">· Notes for each page are in README.md in this folder</span>
+</div>
+
+<div class="wrap">
+  <header class="site-header">
+    <img class="logo" src="images/logo.png" alt="Stanislaus Humanists logo">
+    <div class="brand">
+      <h1>Stanislaus Humanists</h1>
+      <p>science | art | compassion</p>
+    </div>
+    <div class="header-right">
+      <div class="login-icon" title="Log in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M2 23c0-6 4.5-9 10-9s10 3 10 9z"/></svg></div>
+      <div>
+        <div class="search-box">Site search</div>
+        <div class="member-links"><a href="#join">Join</a> | <a href="#renew">Renew</a> | <a href="#donate">Donate</a></div>
+      </div>
+    </div>
+  </header>
+  <nav class="menu">
+    <a href="#home" class="active">Home</a><a>About us ▸</a><a>About Humanism ▸</a><a>Events</a><a>News</a><a>Membership</a><a>Contact</a>
+  </nav>
+</div>
+
+<!-- ============ HOME (from the screen capture, pages 1–2) ============ -->
+<main id="home" class="view wrap">
+  <section class="home-band">
+    <div class="slide">
+      <img src="images/game-night.jpg" alt="Game Night">
+      <div class="caption">Game Night</div>
+    </div>
+    <div class="welcome">
+      <h2>Welcome to<br><b>Stanislaus Humanists!</b></h2>
+      <h3>So what is Humanism anyway?</h3>
+      <p>In a nutshell, Humanism is a worldview which holds that reason and science are the best ways to understand the world around us, and that dignity and compassion should be the basis for how you act toward someone else.</p>
+      <p>Humanism is naturalistic. We rely on our senses and the reasonable inferences we can draw from our experiences. We have come to the conclusion that there is no credible evidence or argument for the existence of God, the supernatural, or an afterlife. We are living the only life we'll have in the only world we know about. The responsibility for the choices we make is ours and ours alone.</p>
+      <p>Visit the <a>About Humanism</a> page to learn more.</p>
+    </div>
+  </section>
+  <section class="home-lower">
+    <div style="padding-left:12px">
+      <h2>Recent News</h2>
+      <div class="news-box">
+        <div class="src">American Humanist Association, TheHumanist.com</div>
+        <div class="item"><b>Statement on Department of Defense's Reduced List …</b>"Blatant erasure of atheist &amp; humanist Americans serving in the military." The post Statement on Department of Defe…</div>
+        <div class="item"><b>American Humanist Association to Host Nationwide D…</b>100 community events across the country to put empathy into action. The post American Humanist Association to Host Natio…</div>
+        <div class="item"><b>American Humanists Condemn Trump Administration At…</b>The AHA stands proudly in solidarity with the SPLC. The post American Humanists Condemn Trump Administration Attack on C…</div>
+        <div class="item" style="border:0"><b>Federal Judge Sides With Humanists on Monumental 1…</b>"State capitals should be welcoming to all citizens." The post Federal Judge Sides With Humanists on Monumental 10 Comma…</div>
+      </div>
+      <div class="powered-small">powered by <a>Surfing Waves</a></div>
+    </div>
+    <div>
+      <h2 style="font-size:28px;margin:0 0 20px">Upcoming Events</h2>
+      <p style="font-size:17px">No upcoming events</p>
+      <p style="font-size:17px"><a>All Events</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DONATE step 1 (reconstructed) ============ -->
+<main id="donate" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> No screenshot of the old Donate page exists. This follows Wild Apricot's standard donation form. What is known for certain: the <b>Donate</b> link sat in the header on every page, next to Join and Renew. Field list to be confirmed. See README.md.</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Donate</div>
+  <div class="page">
+    <div>
+      <h1>Donate</h1>
+      <p>Stanislaus Humanists is a chapter of the American Humanist Association, a 501(c)(3) organization, and all donations to us are tax deductible.</p>
+      <div class="wa-steps"><span class="on">1. Donation information</span><span>2. Review</span><span>3. Payment</span></div>
+      <form class="wa-form" onsubmit="location.hash='donate-review';return false;">
+        <div class="wa-field"><label>Donation amount <span class="req">*</span></label><input value="$ "></div>
+        <div class="wa-field"><label>First name <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Last name <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Email <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Phone</label><input></div>
+        <div class="wa-field"><label>Comment</label><textarea rows="3"></textarea></div>
+        <div class="wa-actions"><button class="btn">Next</button></div>
+      </form>
+    </div>
+    <aside class="callout">
+      <h3>Not a<br><b>member yet?</b></h3>
+      <p><b>Take a peek at the seven Humanist principles and see if we're a good fit!</b></p>
+      <a class="btn">Humanist Principles</a>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ DONATE step 2 (reconstructed) ============ -->
+<main id="donate-review" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> Wild Apricot's standard review step before payment.</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Donate</div>
+  <div class="page">
+    <div>
+      <h1>Donate</h1>
+      <div class="wa-steps"><span>1. Donation information</span><span class="on">2. Review</span><span>3. Payment</span></div>
+      <p><b>Donation amount:</b> $50.00<br><b>Name:</b> Jane Example<br><b>Email:</b> jane@example.com</p>
+      <div class="wa-actions" style="margin-left:0"><a class="btn" href="#donate" style="background:#777">Back</a><a class="btn">Pay online</a></div>
+      <p style="margin-top:22px;color:#666;font-size:14px">Pay online opens the card payment screen (Wild Apricot Payments, later AffiniPay). Afterwards the donor gets a "Payment receipt" email from StanislausHumanists@wildapricot.org.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ JOIN step 1 (reconstructed) ============ -->
+<main id="join" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> Levels and prices come from the old Membership page (screen capture page 19). The application and its three steps follow Wild Apricot's standard join form. What is certain from Carl's emails: you applied and paid a prorated amount the same day, then the membership was activated about a week later. See README.md.</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Join us</div>
+  <div class="page">
+    <div>
+      <h1>Join us</h1>
+      <div class="wa-steps"><span class="on">1. Select membership level</span><span>2. Fill out application</span><span>3. Review and pay</span></div>
+      <p>Membership runs from February 1 through January 31 and is pro-rated when joining mid-year.</p>
+      <form class="wa-form wa-levels" onsubmit="location.hash='join-form';return false;">
+        <label><input type="radio" name="membership_level" checked> <b>Individual Membership</b> — $24.00 (USD)<small>Subscription period: 1 year, on Feb 1. Prorated when joining mid-year.</small></label>
+        <label><input type="radio" name="membership_level"> <b>Couples Membership</b> — $36.00 (USD)<small>Subscription period: 1 year, on Feb 1. Prorated when joining mid-year.</small></label>
+        <div class="wa-actions" style="margin-left:0"><button class="btn">Next</button></div>
+      </form>
+    </div>
+    <aside class="callout">
+      <h3>Ready to<br><b>join?</b></h3>
+      <p><b>Explore the seven Humanist Principles and see if we're a good fit!</b></p>
+      <a class="btn">Humanist Principles</a>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ JOIN step 2 (reconstructed) ============ -->
+<main id="join-form" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> Wild Apricot's standard application fields. Any custom questions the club added (for example agreeing to the principles, or a second person's name for Couples) are not known.</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Join us</div>
+  <div class="page">
+    <div>
+      <h1>Join us</h1>
+      <div class="wa-steps"><span>1. Select membership level</span><span class="on">2. Fill out application</span><span>3. Review and pay</span></div>
+      <p><b>Membership level:</b> Individual Membership — $24.00 (USD) <a href="#join">Change</a></p>
+      <form class="wa-form" onsubmit="location.hash='join-review';return false;">
+        <div class="wa-field"><label>First name <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Last name <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Email <span class="req">*</span></label><input></div>
+        <div class="wa-field"><label>Phone</label><input></div>
+        <div class="wa-field"><label>Address</label><input></div>
+        <div class="wa-field"><label>City / State / Zip</label><input></div>
+        <div class="wa-field"><label>Password <span class="req">*</span></label><input type="password"></div>
+        <div class="wa-actions"><a class="btn" href="#join" style="background:#777">Back</a><button class="btn">Next</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============ JOIN step 3 (reconstructed) ============ -->
+<main id="join-review" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> The amount shown is from Carl's own receipt (Invoice 00173, Jan 20 2025: "Membership application. Level: Individual Membership. Application prorated", $0.79).</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Join us</div>
+  <div class="page">
+    <div>
+      <h1>Join us</h1>
+      <div class="wa-steps"><span>1. Select membership level</span><span>2. Fill out application</span><span class="on">3. Review and pay</span></div>
+      <p><b>Membership level:</b> Individual Membership<br><b>Invoice:</b> Membership application — Application prorated<br><b>Amount due today:</b> $0.79<br><b>Renews:</b> February 1, $24.00</p>
+      <div class="wa-actions" style="margin-left:0"><a class="btn" href="#join-form" style="background:#777">Back</a><a class="btn">Pay online</a></div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ RENEW (reconstructed) ============ -->
+<main id="renew" class="view wrap">
+  <div class="mock-note"><b>Reconstructed, not captured.</b> Renew sent the member to log in, then to their profile, where Wild Apricot shows a Renew button. The renewal reminder email says: "Follow suggested actions on your profile screen."</div>
+  <div class="breadcrumb"><a href="#home">Home</a> &gt; Log in</div>
+  <div class="page">
+    <div>
+      <h1>Log in</h1>
+      <form class="wa-form" onsubmit="return false;">
+        <div class="wa-field"><label>Email</label><input></div>
+        <div class="wa-field"><label>Password</label><input type="password"></div>
+        <div class="wa-actions"><button class="btn">Log in</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div class="wrap">
+  <footer class="footer">
+    <div>
+      <h4>Quick links</h4>
+      <a>Membership</a><span class="sep">|</span><a>Events</a><span class="sep">|</span><a>Contact Us</a><span class="sep">|</span><a>Governance</a>
+      <div class="copy">© Stanislaus Humanists Inc.</div>
+    </div>
+    <div>
+      <h4>Follow our activities</h4>
+      <div class="social"><img src="images/facebook.png" alt="Facebook"><img src="images/meetup.png" alt="Meetup"><img src="images/youtube.png" alt="YouTube"></div>
+    </div>
+  </footer>
+  <div class="powered">Powered by <a>Wild Apricot</a> Membership Software</div>
+</div>
+
+<script>
+  // Show the home page when no page is picked
+  function showView(){ const id=location.hash.slice(1)||'home';
+    document.querySelectorAll('.view').forEach(v=>v.style.display = v.id===id ? 'block':'none'); window.scrollTo(0,0); }
+  addEventListener('hashchange', showView); showView();
+</script>
+</body>
+</html>
