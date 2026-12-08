@@ -1,6 +1,6 @@
 # Work in progress
 
-Last updated: 2026-11-15
+Last updated: 2026-12-08
 
 Two tracks, both started from the AHA *Humanist Organizer Playbook* (2026, Jake
 Via):
@@ -28,6 +28,7 @@ Via):
 
 ## In progress
 
+- **Next: daily rebuild check.** The only check left is step 4: after 11:00 UTC tomorrow (2026-12-09), confirm that the cron ran and started a build of `main`. Checklist: `~/P/sh-brief-doc/daily-rebuild/testing/2026-12-07-2023-daily-rebuild.md`.
 - Site redesign: `redesign-03` is the current direction. Next is `redesign-04`
   (menu rename, "Your first visit" page). See section 1.
 - Front Porch Tune-up: design draft, critiqued 2026-11-14. Next is the
