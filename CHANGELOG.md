@@ -4,12 +4,12 @@ Changes to the sh-brief repo (the Stanislaus Humanists website), newest first.
 Each entry is dated by when it reached `main`, which is when it went live.
 The log starts on 2026-11-19; for earlier changes, see `git log`.
 
-## Pending merge: events rebuilt daily for search engines
+## 2026-12-08: events rebuilt daily for search engines
 
 - The site now rebuilds itself every day at 11:00 UTC (3 am Pacific in winter, 4 am in summer), so the Upcoming Events cards and the event data search engines read are never more than a day old. Before, they only changed when someone pushed to `main`, and could list events that had already happened.
 - Visitors with JavaScript see no change: they already got the live list from Meetup.
 - How: a Cloudflare cron trigger on the Worker calls the `main` branch's Workers Builds deploy hook, stored as the Worker secret `DAILY_REBUILD_DEPLOY_HOOK_URL`.
-- Branch: `feat/daily-rebuild`.
+- Commit: `3018adc`.
 
 ## 2026-11-19: contact email is welcome@stanislaus-humanists.org
 
