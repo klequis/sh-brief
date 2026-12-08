@@ -36,6 +36,7 @@ Via):
   `_3` live progress from the Zeffy API, not started). Next is `_2`, after
   Carl's review of `_1`. See
   `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+- **Before merging `feat/zeffy-integration_1` into `main`:** expect a conflict in `app/src/worker/index.ts` (and `app/wrangler.jsonc` comments) if `feat/daily-rebuild` merged first. That branch adds a daily cron rebuild: the `DAILY_REBUILD_DEPLOY_HOOK_URL` field in `Env`, the `triggerDailyRebuild` function, the `scheduled` handler, and `triggers.crons` in `wrangler.jsonc`. This branch adds `/api/donation-progress`, `ZEFFY_API_KEY` and `ctx` on `fetch`. Keep both sides. Delete this note once the Zeffy branch is in `main`.
 
 ---
 
