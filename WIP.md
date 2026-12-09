@@ -1,6 +1,6 @@
 # Work in progress
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
 Two tracks, both started from the AHA *Humanist Organizer Playbook* (2026, Jake
 Via):
@@ -14,6 +14,7 @@ Via):
 
 ## Waiting on Carl
 
+- Review the new "The three workflows: Join, Donate, Renew" section in `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 - Front Porch Tune-up: pick the 8–10 real group sites for the hand trial
   (decision 4 in `fabel-front-pourch-tune-up.md`).
 - Front Porch Tune-up: revise the "Why" line under "Any other item can be set
@@ -24,10 +25,11 @@ Via):
 - Zeffy integration 3 (chosen 2026-11-15): before it goes live, choose the
   campaign ("Text Campaign" is the test one and takes real money), confirm
   the wording and the latest-gifts list, then say when to merge into `main`.
-  See `~/P/sh-brief-doc/zeffy/zeffy-integration-remaining-work.md`.
+  See `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ## In progress
 
+- **Zeffy: three workflows, Join, Donate and Renew** (like the old Wild Apricot site). Goals: build on sh-brief what Zeffy makes possible, then a presentation for the board on how each workflow works on Zeffy and how it differs from Wild Apricot. Join and Donate are built; next is a **Renew** button pointing at the membership form. See "The three workflows" in `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 - **Next: daily rebuild check.** The only check left is step 4: after 11:00 UTC tomorrow (2026-12-09), confirm that the cron ran and started a build of `main`. Checklist: `~/P/sh-brief-doc/daily-rebuild/testing/2026-12-07-2023-daily-rebuild.md`.
 - Site redesign: `redesign-03` is the current direction. Next is `redesign-04`
   (menu rename, "Your first visit" page). See section 1.
@@ -38,7 +40,7 @@ Via):
 - Zeffy integration: going forward with integration 3, live progress from the
   Zeffy API (`feat/zeffy-integration_3`). All three branches and their
   preview URLs are kept. Waiting on Carl before the merge into `main`. See
-  `~/P/sh-brief-doc/zeffy/zeffy-integration-remaining-work.md`.
+  `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ---
 
