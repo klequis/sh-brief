@@ -34,4 +34,4 @@ The log starts on 2026-11-19; for earlier changes, see `git log`.
   never did.
 - `@solidjs/router` is removed.
 - Commits: `8834e11`, `5c6d7e7`. Plan:
-  `sh-brief-doc/feat-plain-anchors/plain-anchors-plan.md`.
+  `sh-brief-docs/feat-plain-anchors/plain-anchors-plan.md`.

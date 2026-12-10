@@ -14,7 +14,7 @@ Via):
 
 ## Waiting on Carl
 
-- Review the new "The three workflows: Join, Donate, Renew" section in `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+- Review the new "The three workflows: Join, Donate, Renew" section in `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 - Front Porch Tune-up: pick the 8–10 real group sites for the hand trial
   (decision 4 in `fabel-front-pourch-tune-up.md`).
 - Front Porch Tune-up: revise the "Why" line under "Any other item can be set
@@ -25,22 +25,22 @@ Via):
 - Zeffy integration 3 (chosen 2026-11-15): before it goes live, choose the
   campaign ("Text Campaign" is the test one and takes real money), confirm
   the wording and the latest-gifts list, then say when to merge into `main`.
-  See `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+  See `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ## In progress
 
-- **Zeffy: three workflows, Join, Donate and Renew** (like the old Wild Apricot site). Goals: build on sh-brief what Zeffy makes possible, then a presentation for the board on how each workflow works on Zeffy and how it differs from Wild Apricot. Join and Donate are built; next is a **Renew** button pointing at the membership form. See "The three workflows" in `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
-- **Next: daily rebuild check.** The only check left is step 4: after 11:00 UTC tomorrow (2026-12-09), confirm that the cron ran and started a build of `main`. Checklist: `~/P/sh-brief-doc/daily-rebuild/testing/2026-12-07-2023-daily-rebuild.md`.
+- **Zeffy: three workflows, Join, Donate and Renew** (like the old Wild Apricot site). Goals: build on sh-brief what Zeffy makes possible, then a presentation for the board on how each workflow works on Zeffy and how it differs from Wild Apricot. Join and Donate are built; next is a **Renew** button pointing at the membership form. See "The three workflows" in `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+- **Next: daily rebuild check.** The only check left is step 4: after 11:00 UTC tomorrow (2026-12-09), confirm that the cron ran and started a build of `main`. Checklist: `~/Docs/sh-brief-docs/daily-rebuild/testing/2026-12-07-2023-daily-rebuild.md`.
 - Site redesign: `redesign-03` is the current direction. Next is `redesign-04`
   (menu rename, "Your first visit" page). See section 1.
 - Front Porch Tune-up: design draft, critiqued 2026-11-14. Next is the
-  11-step plan in `~/P/sh-brief-doc/front-porch-tune-up/fabel-front-pourch-tune-up.md`:
+  11-step plan in `~/Docs/sh-brief-docs/front-porch-tune-up/fabel-front-pourch-tune-up.md`:
   split the README into worksheet, design notes and tool spec; add the
   Being found section; then the prompt pack and dry runs. See section 2.
 - Zeffy integration: going forward with integration 3, live progress from the
   Zeffy API (`feat/zeffy-integration_3`). All three branches and their
   preview URLs are kept. Waiting on Carl before the merge into `main`. See
-  `~/P/sh-brief-doc/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+  `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ---
 
@@ -67,7 +67,7 @@ repeating the hero's event in the list works.
    happens. It's the biggest gap the Tune-up finds in `redesign-03`.
 
 **Planning docs** (moved 2026-11-14 to
-`~/P/sh-brief-doc/front-porch-tune-up/redesign/`):
+`~/Docs/sh-brief-docs/front-porch-tune-up/redesign/`):
 
 - `initial-redesign-ideas.md`: everything the playbook says about websites,
   ideas N1–N46, decisions, and Groups 1–3 (Group 1, above the fold, is done).
@@ -82,13 +82,13 @@ repeating the hero's event in the list works.
 ## 2. Front Porch Tune-up
 
 **Docs:** everything for the Tune-up and the redesign now lives in
-`~/P/sh-brief-doc/front-porch-tune-up/`:
+`~/Docs/sh-brief-docs/front-porch-tune-up/`:
 
-- [README.md](../sh-brief-doc/front-porch-tune-up/README.md): the Tune-up
+- [README.md](../../Docs/sh-brief-docs/front-porch-tune-up/README.md): the Tune-up
   design draft (sections, points, ratings).
-- [fabel-front-pourch-tune-up.md](../sh-brief-doc/front-porch-tune-up/fabel-front-pourch-tune-up.md):
+- [fabel-front-pourch-tune-up.md](../../Docs/sh-brief-docs/front-porch-tune-up/fabel-front-pourch-tune-up.md):
   2026-11-14 critique and the proposals for finishing it.
-- [jake-aha-website-recommendations.md](../sh-brief-doc/front-porch-tune-up/jake-aha-website-recommendations.md):
+- [jake-aha-website-recommendations.md](../../Docs/sh-brief-docs/front-porch-tune-up/jake-aha-website-recommendations.md):
   the playbook's website and SEO advice, summarized.
 - `redesign/`: the redesign planning docs and test checklists.
 

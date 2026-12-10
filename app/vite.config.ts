@@ -11,7 +11,7 @@ export default defineConfig({
   // "#section" part of the address, never the path, so "./" always resolves
   // against the same base. Giving sections their own paths (/membership, ...)
   // would break this — base would have to become '/'. See
-  // sh-brief-doc/README.md.
+  // sh-brief-docs/README.md.
   base: './',
   // ssr: true builds the browser code to hydrate the prerendered markup
   // (src/index.tsx calls hydrate()). Without it the page silently never
