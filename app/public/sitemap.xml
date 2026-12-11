@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One <url> per page. The home page's sections are #fragments, which search
+     engines do not index separately, so they have no entries of their own.
+     Join, Renew and Donate are real pages (join.html and so on, written by
+     scripts/prerender.mjs). Keep this list in step with "pages" there. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://stanislaus-humanists.org/</loc>
+  </url>
+  <url>
+    <loc>https://stanislaus-humanists.org/join</loc>
+  </url>
+  <url>
+    <loc>https://stanislaus-humanists.org/renew</loc>
+  </url>
+  <url>
+    <loc>https://stanislaus-humanists.org/donate</loc>
+  </url>
+</urlset>

@@ -1,24 +1,20 @@
 import type { Component } from 'solid-js';
 import { For, createEffect, createSignal, onCleanup, onMount } from 'solid-js';
-import { A, useLocation } from '@solidjs/router';
 
-import { siteConfig, sectionLinks, paymentPageLinks } from '../../data/site';
+import { siteConfig, navLinks, paymentPageLinks } from '../../data/site';
+import type { SitePageId } from '../../data/site';
 import { createActiveSection } from '../../hooks/createActiveSection';
 import styles from './Header.module.css';
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const Header: Component = () => {
-  const navLinks = sectionLinks;
-  const location = useLocation();
-  const sectionScrolledTo = createActiveSection(sectionLinks.map((link) => link.id));
-
-  // On the Join, Renew and Donate pages there are no sections on screen, so no
-  // pill is the current one; the page's own button is marked instead.
-  const currentPaymentPageId = () =>
-    paymentPageLinks.find((link) => link.href === location.pathname)?.id;
-  const activeId = () => (currentPaymentPageId() ? undefined : sectionScrolledTo());
+const Header: Component<{ sitePageId: SitePageId }> = (props) => {
+  const sectionScrolledTo = createActiveSection(navLinks.map((link) => link.id));
+  // The pills are sections of the home page. On the Join, Renew and Donate
+  // pages none of them is on screen, so none is marked; that page's own button
+  // is marked instead (aria-current below).
+  const activeId = () => (props.sitePageId === 'home' ? sectionScrolledTo() : undefined);
 
   const [navWrapped, setNavWrapped] = createSignal(false);
 
@@ -90,7 +86,7 @@ const Header: Component = () => {
   return (
     <header ref={headerRef} class={styles.header}>
       <div class={`container ${styles.inner}`}>
-        <A href="/" noScroll class={styles.brand}>
+        <a href="/#home" class={styles.brand}>
           <img
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt=""
@@ -100,7 +96,7 @@ const Header: Component = () => {
             <span class={styles.orgName}>{siteConfig.orgName}</span>
             <span class={styles.tagline}>{siteConfig.tagline}</span>
           </span>
-        </A>
+        </a>
         <nav
           ref={navRef}
           class={styles.nav}
@@ -109,32 +105,27 @@ const Header: Component = () => {
         >
           <For each={navLinks}>
             {(link) => (
-              <A
-                // Callback form only — <A> forwards props.ref through Solid's
-                // spread helper, which ignores anything that isn't a function.
-                ref={(el: HTMLAnchorElement) => (linkRefs[link.id] = el)}
+              <a
+                ref={(el) => (linkRefs[link.id] = el)}
                 href={link.href}
-                noScroll
                 class={styles.navLink}
                 classList={{ [styles.navLinkActive]: activeId() === link.id }}
               >
                 {link.label}
-              </A>
+              </a>
             )}
           </For>
         </nav>
         <div class={styles.paymentButtons}>
           <For each={paymentPageLinks}>
             {(link) => (
-              <A
+              <a
                 href={link.href}
-                noScroll
-                // <A> sets aria-current="page" on the page you're on; the
-                // stylesheet marks that button.
                 class={styles.paymentButton}
+                aria-current={props.sitePageId === link.id ? 'page' : undefined}
               >
                 {link.label}
-              </A>
+              </a>
             )}
           </For>
         </div>

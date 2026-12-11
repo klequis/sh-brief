@@ -7,11 +7,15 @@ export default defineConfig({
   // site serves at the root of https://stanislaus-humanists.org, so './' isn't
   // strictly required there, but it keeps `pnpm serve` and any preview URL
   // working from a subpath too.
-  // Safe here because the app uses HashRouter — the document path never
-  // changes, only the fragment, so "./" always resolves against the same base.
-  // Switching to BrowserRouter would break this: deep paths change what "./"
-  // resolves against, so base would have to become '/'. See doc/custom-domain.md.
+  // Safe here because every page is a file at the top of dist/ (index.html,
+  // join.html, renew.html, donate.html; see scripts/prerender.mjs), so "./"
+  // resolves against the same folder on every page. A page in a subfolder
+  // (/join/ as join/index.html) would break this — base would have to become
+  // '/'. See sh-brief-docs/README.md.
   base: './',
+  // ssr: true builds the browser code to hydrate the prerendered markup
+  // (src/index.tsx calls hydrate()). Without it the page silently never
+  // hydrates and live updates go to detached elements.
   plugins: [devtools(), solidPlugin({ ssr: true })],
   server: {
     port: 3000,

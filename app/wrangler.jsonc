@@ -1,7 +1,8 @@
 {
   // Static site plus two routes: the Worker serves /api/events and
-  // /api/donation-progress, and hands
-  // everything else to the asset server.
+  // /api/donation-progress, and hands everything else to the asset server.
+  // Join, Renew and Donate are static pages too (dist/join.html and so on);
+  // the asset server's default html_handling serves /join from join.html.
   // Cloudflare Workers Builds runs from this directory (Root directory = "app"),
   // so "./dist" is app/dist, which is what `pnpm build` produces.
   "name": "sh-brief",
@@ -13,8 +14,13 @@
   // sends X-Robots-Tag: noindex on those, so they were never the problem.
   "workers_dev": false,
   "preview_urls": true,
-  // The Worker exists only for /api/events and /api/donation-progress; see
-  // src/worker/index.ts.
+  // Daily rebuild: the Worker's scheduled handler calls the main branch's
+  // deploy hook, so the events baked into the HTML for crawlers refresh every
+  // day rather than only when someone pushes to main. Cron times are UTC:
+  // 11:00 UTC is 3 am Pacific in winter, 4 am in summer.
+  "triggers": { "crons": ["0 11 * * *"] },
+  // The Worker exists only for the daily rebuild, /api/events and
+  // /api/donation-progress; see src/worker/index.ts.
   "main": "./src/worker/index.ts",
   "assets": {
     "directory": "./dist",

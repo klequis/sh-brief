@@ -4,7 +4,7 @@ import 'solid-devtools';
 
 import './styles/global.css';
 import App from './App';
-import { isPaymentPagePath } from './data/site';
+import { sitePageIdFromPathname } from './data/site';
 
 const root = document.getElementById('root');
 
@@ -20,16 +20,51 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
 // The dev server serves index.html unprocessed, leaving #root empty, and
 // hydrate() on an empty container has no markers to adopt and renders nothing.
 //
-// The prerendered markup is always the scrolling home page. Opened directly at
-// #/join, #/renew or #/donate, the app renders a different page, so there is
-// nothing to adopt: clear #root and render from scratch instead.
-const openedOnPaymentPage = isPaymentPagePath(window.location.hash.replace(/^#/, ''));
+// Each page (index.html, join.html, ...) was prerendered for its own address,
+// so hydrate the same page the address names; a different one would match no
+// hydration keys.
+const sitePageId = sitePageIdFromPathname(window.location.pathname);
 
 if (import.meta.env.DEV) {
-  render(() => <App />, root!);
-} else if (openedOnPaymentPage) {
-  root!.textContent = '';
-  render(() => <App />, root!);
+  render(() => <App sitePageId={sitePageId} />, root!);
 } else {
-  hydrate(() => <App />, root!);
+  hydrate(() => <App sitePageId={sitePageId} />, root!);
 }
+
+// Old addresses that still circulate in posts, bookmarks and flyers:
+// - Before the site dropped its hash router: "#/membership",
+//   "#/about-us/board". The section to show was always the last part, so they
+//   become "#membership" / "#board" ("#/" becomes "#home").
+// - The Membership section is now the Join page, so "#membership" (old or new
+//   style) opens /join. "#join", "#renew" and "#donate" open those pages too.
+//
+// location.replace() rather than history.replaceState(): it is a real
+// navigation, so the browser scrolls to the section itself (with the header
+// offset from scroll-margin-top), or loads the page, and the old address
+// leaves no entry in Back. Runs after render/hydrate so the section exists in
+// dev too, and again on hashchange, because typing a "#/..." address into a
+// tab that already shows the site changes only the fragment and doesn't
+// reload.
+const pageForOldSectionId: Record<string, string> = {
+  membership: '/join',
+  join: '/join',
+  renew: '/renew',
+  donate: '/donate',
+};
+
+function redirectOldAddress() {
+  const oldRouterHash = window.location.hash.match(/^#\/(.*)$/);
+  const sectionId = oldRouterHash
+    ? (oldRouterHash[1].split('/').filter(Boolean).pop() ?? 'home')
+    : window.location.hash.replace(/^#/, '');
+
+  const pagePath = pageForOldSectionId[sectionId];
+  if (pagePath) {
+    window.location.replace(pagePath);
+  } else if (oldRouterHash) {
+    window.location.replace(`#${sectionId}`);
+  }
+}
+
+redirectOldAddress();
+window.addEventListener('hashchange', redirectOldAddress);

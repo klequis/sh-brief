@@ -14,8 +14,9 @@
          the raw HTML and never run JavaScript, so these only work because the
          page is prerendered (scripts/prerender.mjs). Absolute URLs are required
          — unfurlers do not resolve relative paths.
-         One route today, so these are static. When BrowserRouter lands (#7)
-         they move to @solidjs/meta and become per-route. -->
+         These are the home page's. For the Join, Renew and Donate pages,
+         scripts/prerender.mjs replaces the title, description and addresses
+         in its copy of this file. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Stanislaus Humanists" />
     <meta

@@ -53,17 +53,21 @@ export function formatMailingAddress(address: MailingAddress): string {
 // the header needs to map a scroll position back to a link. Keep this array in
 // the same order the sections appear in Sections.tsx — createActiveSection
 // walks it top to bottom. These are the pills in the header.
-export const sectionLinks = [
-  { label: 'Home', href: '/', id: 'home' },
-  { label: 'About Us', href: '/about-us', id: 'about-us' },
-  { label: 'About Humanism', href: '/about-humanism', id: 'about-humanism' },
-  { label: 'Contact', href: '/contact', id: 'contact' },
+//
+// "/#about-us" rather than "#about-us" so the same link works from the Join,
+// Renew and Donate pages. On the home page the browser still treats it as a
+// jump within the page (only the "#..." part differs), so nothing reloads.
+export const navLinks = [
+  { label: 'Home', href: '/#home', id: 'home' },
+  { label: 'About Us', href: '/#about-us', id: 'about-us' },
+  { label: 'About Humanism', href: '/#about-humanism', id: 'about-humanism' },
+  { label: 'Contact', href: '/#contact', id: 'contact' },
 ];
 
-// Join, Renew and Donate: each is a page of its own (App.tsx), not a section
-// of the scrolling page. They are buttons on the right of the header, like the
-// "Join | Renew | Donate" links on the old Wild Apricot site, so they read as
-// things to do rather than more sections to read.
+// Join, Renew and Donate are pages of their own (join.html and so on, written
+// by scripts/prerender.mjs), not sections of the home page. They are buttons on
+// the right of the header, like the "Join | Renew | Donate" links on the old
+// Wild Apricot site, so they read as things to do rather than more to read.
 export const paymentPageLinks = [
   { label: 'Join', href: '/join', id: 'join' },
   { label: 'Renew', href: '/renew', id: 'renew' },
@@ -72,7 +76,14 @@ export const paymentPageLinks = [
 
 export type PaymentPageId = (typeof paymentPageLinks)[number]['id'];
 
-/** Whether a router pathname ("/join") is one of the three payment pages. */
-export function isPaymentPagePath(pathname: string): boolean {
-  return paymentPageLinks.some((link) => link.href === pathname);
+/** Every page the site has: the scrolling home page, and the three above. */
+export type SitePageId = 'home' | PaymentPageId;
+
+/**
+ * Which page a URL path is: "/join" or "/join.html" is the Join page, anything
+ * else the home page. The browser entry uses it to pick the page to hydrate.
+ */
+export function sitePageIdFromPathname(pathname: string): SitePageId {
+  const pageName = pathname.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
+  return paymentPageLinks.find((link) => link.id === pageName)?.id ?? 'home';
 }

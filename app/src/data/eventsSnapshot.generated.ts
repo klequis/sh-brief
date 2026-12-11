@@ -5,7 +5,7 @@
 // when the feed is unreachable. The live list comes from /api/events.
 import type { HumanistEvent } from '../lib/parseIcal';
 
-export const generatedAt = '2026-12-11T19:24:01.548Z';
+export const generatedAt = '2026-12-11T20:26:57.086Z';
 
 export const eventsSnapshot: HumanistEvent[] = [
   {

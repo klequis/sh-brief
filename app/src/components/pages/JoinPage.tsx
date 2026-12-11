@@ -1,6 +1,5 @@
 import type { Component } from 'solid-js';
 import { For } from 'solid-js';
-import { A } from '@solidjs/router';
 
 import { zeffyMembershipCampaign } from '../../data/zeffyCampaign';
 import OtherPaymentPages from './OtherPaymentPages';
@@ -53,10 +52,7 @@ const JoinPage: Component = () => {
         </ul>
         <p>
           Before joining, we encourage you to read{' '}
-          <A href="/about-humanism" noScroll>
-            About Humanism
-          </A>
-          .
+          <a href="/#about-humanism">About Humanism</a> on our home page.
         </p>
         <OtherPaymentPages currentPageId="join" />
       </div>

@@ -1,33 +1,42 @@
-import type { Component, ParentComponent } from 'solid-js';
-import { HashRouter, Route } from '@solidjs/router';
-import type { RouterProps } from '@solidjs/router';
+import type { Component } from 'solid-js';
+import { Match, Switch } from 'solid-js';
 
-import RootLayout from './routes/RootLayout';
-import Sections from './routes/Sections';
+import Header from './components/layout/Header';
+import Sections from './components/layout/Sections';
+import Footer from './components/layout/Footer';
 import JoinPage from './components/pages/JoinPage';
 import RenewPage from './components/pages/RenewPage';
 import DonatePage from './components/pages/DonatePage';
+import type { SitePageId } from './data/site';
 
-// The prerender pass renders this same tree under StaticRouter at "/",
-// because HashRouter reads window.location and there is no window in Node.
-// Swapping the router is safe for hydration as long as the browser also
-// resolves to the catch-all <Sections />, which every section link does. The
-// Join, Renew and Donate pages are the exception: their markup is not the
-// prerendered markup, so src/index.tsx renders them from scratch instead of
-// hydrating. The prerender's router must also sit at the same component depth
-// as HashRouter here, or no hydration key matches. See src/entry-prerender.tsx.
-export type RouterComponent = ParentComponent<Omit<RouterProps, 'children'>>;
-
-const App: Component<{ router?: RouterComponent }> = (props) => {
-  const Router = props.router ?? (HashRouter as RouterComponent);
-
+// No router. The home page is one long page: every link to a section is a
+// plain "#section-id" fragment, so the browser does the scrolling itself
+// (smooth scrolling from scroll-behavior in global.css, the sticky header
+// offset from scroll-margin-top).
+//
+// Join, Renew and Donate are separate pages: separate HTML files, each
+// prerendered with its own sitePageId (scripts/prerender.mjs), and hydrated
+// with the same one in the browser (src/index.tsx). Moving between pages is an
+// ordinary link and a full page load.
+const App: Component<{ sitePageId: SitePageId }> = (props) => {
   return (
-    <Router root={RootLayout}>
-      <Route path="/join" component={JoinPage} />
-      <Route path="/renew" component={RenewPage} />
-      <Route path="/donate" component={DonatePage} />
-      <Route path="*" component={Sections} />
-    </Router>
+    <>
+      <Header sitePageId={props.sitePageId} />
+      <main>
+        <Switch fallback={<Sections />}>
+          <Match when={props.sitePageId === 'join'}>
+            <JoinPage />
+          </Match>
+          <Match when={props.sitePageId === 'renew'}>
+            <RenewPage />
+          </Match>
+          <Match when={props.sitePageId === 'donate'}>
+            <DonatePage />
+          </Match>
+        </Switch>
+      </main>
+      <Footer />
+    </>
   );
 };
 

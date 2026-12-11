@@ -1,6 +1,5 @@
 import type { Component } from 'solid-js';
 import { For } from 'solid-js';
-import { A } from '@solidjs/router';
 
 import { paymentPageLinks } from '../../data/site';
 import type { PaymentPageId } from '../../data/site';
@@ -26,9 +25,7 @@ const OtherPaymentPages: Component<{ currentPageId: PaymentPageId }> = (props) =
           {(link) => (
             <li>
               {questionBeforePageLink[link.id]}{' '}
-              <A href={link.href} noScroll>
-                {link.label}
-              </A>
+              <a href={link.href}>{link.label}</a>
             </li>
           )}
         </For>
