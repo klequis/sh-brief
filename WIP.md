@@ -22,7 +22,7 @@ Via):
 - Front Porch Tune-up: decide whether to cite p.21 next to the "several aren't
   out to family or employers" example.
 - Push `redesign-01` and `redesign-02`, or keep them local? (Open questions)
-- Zeffy, `feat/zeffy-integration_1`: finish the Zeffy dashboard steps in Part A of `~/Docs/sh-brief-docs/payment-system/join-donate-renew-flow/plan.md`. The new donation form "Support Stanislaus Humanists" is done (2026-12-11) and the Donate page points at it. Still to do: archive the old "Donation Campaign", rename "Family Membership" to "Couples Membership", check both membership rates renew Yearly (365 days), check the renewal reminder emails are on with a Renew button.
+- Zeffy, `feat/zeffy-integration_1`: in the Zeffy dashboard, check that both membership rates renew **Yearly (365 days)** (the last open step of Part A in `~/Docs/sh-brief-docs/payment-system/join-donate-renew-flow/plan.md`). Done 2026-12-11: new donation form "Support Stanislaus Humanists", old "Donation Campaign" unpublished, "Couples Membership" renamed, renewal reminder emails on with a Renew button. Then run the checklist `payment-system/join-donate-renew-flow/testing/2026-12-11-1227-join-renew-donate-pages.md` on the preview.
 
 ## In progress
 
