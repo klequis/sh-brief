@@ -84,15 +84,21 @@
   display: none;
 }
 
-/* Desktop: brand on the left, then the pills, then this button at the far
-   right. Filled and squared-off, like "Donate on Zeffy" in the Donate section,
-   so it reads as something to do rather than one more section. It goes to the
-   Donate section, not straight to Zeffy: a first-time donor sees what the money
-   is for there, and the Zeffy button is one click further. */
-.donateButton {
-  grid-area: donate;
+/* Desktop: brand on the left, then the pills, then Join | Renew | Donate at
+   the far right. Filled and squared-off, like the Zeffy buttons on those
+   pages, so they read as things to do rather than more sections. Each opens
+   its own page on this site, not Zeffy: a visitor sees what the money is for
+   first, and the Zeffy button is one click further. */
+.paymentButtons {
+  grid-area: payments;
   flex: none;
-  padding: 9px 18px;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.paymentButton {
+  flex: none;
+  padding: 9px 16px;
   border-radius: 6px;
   background: var(--color-primary);
   color: var(--color-text-inverse);
@@ -102,10 +108,19 @@
   text-decoration: none;
 }
 
-.donateButton:hover,
-.donateButton:focus-visible {
+.paymentButton:hover,
+.paymentButton:focus-visible {
   background: var(--color-primary-hover);
   color: var(--color-text);
+}
+
+/* The page you're on: outlined instead of filled, so the other two still
+   read as the next things to do. */
+.paymentButton[aria-current='page'],
+.paymentButton[aria-current='page']:hover {
+  background: var(--color-bg);
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
 }
 
 .navLink {
@@ -151,18 +166,19 @@
 }
 
 /* Brand and nav stop fitting on one row somewhere under 1100px now that both
-   are bigger, so stack them: brand and Donate on top, the section pills
+   are bigger, so stack them: brand and Join | Renew | Donate on top, the section pills
    beneath. Keep this breakpoint in sync with the --header-height
    override in tokens.css. */
 @media (max-width: 1100px) {
-  /* Brand and Donate share the top row, the pills get the row beneath. The
-     button stays up top on purpose: if it wrapped with the pills it would be
-     lost among them on a phone, which is where it matters most. */
+  /* Brand and Join | Renew | Donate share the top row, the pills get the row
+     beneath. The buttons stay up top on purpose: if they wrapped with the
+     pills they would be lost among them on a phone, which is where they
+     matter most. */
   .inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'brand donate'
+      'brand payments'
       'nav nav';
     align-items: center;
     column-gap: 0.75rem;
@@ -170,9 +186,9 @@
     padding-block: 0.5rem;
   }
 
-  /* minmax(0, 1fr) above lets the brand give way to the button. On the
+  /* minmax(0, 1fr) above lets the brand give way to the buttons. On the
      narrowest phones (under ~400px) "Stanislaus Humanists" then wraps onto a
-     second line beside the logo instead of pushing the button off the row. */
+     second line beside the logo instead of pushing the buttons off the row. */
   .brand {
     justify-self: start;
     min-width: 0;
@@ -182,8 +198,12 @@
     margin-inline-start: 0;
   }
 
-  .donateButton {
-    padding: 7px 14px;
+  .paymentButtons {
+    justify-self: end;
+  }
+
+  .paymentButton {
+    padding: 7px 12px;
     font-size: 15px;
   }
 
@@ -230,7 +250,7 @@
   }
 }
 
-/* Phone widths: buy back enough room that the five pills wrap to two rows
+/* Phone widths: buy back enough room that the pills wrap to two rows
    rather than three, down to ~340px. */
 @media (max-width: 600px) {
   .nav {
@@ -242,8 +262,21 @@
     font-size: 14px;
   }
 
-  .donateButton {
-    padding: 6px 12px;
+  .paymentButtons {
+    gap: 0.25rem;
+  }
+
+  .paymentButton {
+    padding: 6px 9px;
     font-size: 14px;
+  }
+}
+
+/* The narrowest phones (under ~400px): three buttons beside the logo and a
+   two-line name only just fit, so tighten the buttons again. */
+@media (max-width: 400px) {
+  .paymentButton {
+    padding: 5px 7px;
+    font-size: 13px;
   }
 }

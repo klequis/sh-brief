@@ -10,7 +10,7 @@ const Footer: Component = () => {
     <footer class={styles.footer}>
       <div class={`container ${styles.inner}`}>
         <nav class={styles.quickLinks}>
-          <A href="/membership" noScroll>
+          <A href="/join" noScroll>
             Membership
           </A>
           {' | '}

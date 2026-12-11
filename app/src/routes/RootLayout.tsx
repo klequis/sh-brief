@@ -4,6 +4,7 @@ import type { RouteSectionProps } from '@solidjs/router';
 
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
+import { isPaymentPagePath } from '../data/site';
 
 // HashRouter consumes the whole "#..." as the route path, so there's no
 // separate URL fragment left for the browser's native anchor scroll to use.
@@ -24,7 +25,14 @@ function scrollToSection(id: string) {
 
 const RootLayout: Component<RouteSectionProps> = (props) => {
   createEffect(() => {
-    scrollToSection(targetIdFromPathname(props.location.pathname));
+    const pathname = props.location.pathname;
+    // Join, Renew and Donate are pages of their own, not sections: open them
+    // at the top.
+    if (isPaymentPagePath(pathname)) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    scrollToSection(targetIdFromPathname(pathname));
   });
 
   // Re-clicking the link for the section you're already on is a no-op for the
@@ -39,7 +47,12 @@ const RootLayout: Component<RouteSectionProps> = (props) => {
         .find((el): el is HTMLAnchorElement => el instanceof HTMLAnchorElement);
       // The "link" attribute is set by <A>, so this skips mailto/external links.
       if (!a || !a.hasAttribute('link')) return;
-      scrollToSection(targetIdFromPathname(new URL(a.href).hash.replace(/^#/, '')));
+      const pathname = new URL(a.href).hash.replace(/^#/, '');
+      if (isPaymentPagePath(pathname)) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      scrollToSection(targetIdFromPathname(pathname));
     };
 
     document.addEventListener('click', onClick);

@@ -1,6 +1,6 @@
 /**
  * /api/donation-progress: the campaign's amount raised toward its goal, and
- * its latest gifts, for the progress bar in the Donate section.
+ * its latest gifts, for the progress bar on the Donate page.
  *
  * Server-side because it needs the Zeffy API key, which must never reach the
  * browser. It returns only amounts and dates: no donor names, emails or ids,
@@ -11,7 +11,7 @@
  * volume, a payment has amount, created (Unix seconds) and refund_status, all
  * amounts in cents. toDonationProgress() is the one place they're mapped.
  */
-import { zeffyCampaign } from '../data/zeffyCampaign';
+import { zeffyDonationCampaign } from '../data/zeffyCampaign';
 
 const ZEFFY_API_BASE = 'https://api.zeffy.com/api/v1';
 const TIMEOUT_MS = 10_000;
@@ -68,7 +68,7 @@ async function zeffyGet<T>(apiPath: string, apiKey: string): Promise<T> {
 }
 
 async function fetchDonationProgress(apiKey: string): Promise<DonationProgress> {
-  const campaignId = zeffyCampaign.campaignId;
+  const campaignId = zeffyDonationCampaign.campaignId;
   const [campaign, paymentList] = await Promise.all([
     zeffyGet<ZeffyCampaign>(`/campaigns/${campaignId}`, apiKey),
     // A few more than we show, so refunded ones can be dropped and still

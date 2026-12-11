@@ -1,8 +1,8 @@
 import type { Component } from 'solid-js';
 import { For, createEffect, createSignal, onCleanup, onMount } from 'solid-js';
-import { A } from '@solidjs/router';
+import { A, useLocation } from '@solidjs/router';
 
-import { siteConfig, navLinks, sectionLinks, donateLink } from '../../data/site';
+import { siteConfig, sectionLinks, paymentPageLinks } from '../../data/site';
 import { createActiveSection } from '../../hooks/createActiveSection';
 import styles from './Header.module.css';
 
@@ -10,9 +10,15 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const Header: Component = () => {
-  // Every section, Donate included, so that while Donate is on screen no menu
-  // pill claims to be the current one.
-  const activeId = createActiveSection(sectionLinks.map((link) => link.id));
+  const navLinks = sectionLinks;
+  const location = useLocation();
+  const sectionScrolledTo = createActiveSection(sectionLinks.map((link) => link.id));
+
+  // On the Join, Renew and Donate pages there are no sections on screen, so no
+  // pill is the current one; the page's own button is marked instead.
+  const currentPaymentPageId = () =>
+    paymentPageLinks.find((link) => link.href === location.pathname)?.id;
+  const activeId = () => (currentPaymentPageId() ? undefined : sectionScrolledTo());
 
   const [navWrapped, setNavWrapped] = createSignal(false);
 
@@ -72,7 +78,8 @@ const Header: Component = () => {
   // pill: scrollIntoView walks up and scrolls every scrollable ancestor, which
   // here means fighting the page's own smooth scroll.
   createEffect(() => {
-    const link = linkRefs[activeId()];
+    const currentId = activeId();
+    const link = currentId ? linkRefs[currentId] : undefined;
     if (!navRef || !link) return;
     navRef.scrollTo({
       left: link.offsetLeft - (navRef.clientWidth - link.offsetWidth) / 2,
@@ -116,13 +123,21 @@ const Header: Component = () => {
             )}
           </For>
         </nav>
-        <A
-          href={donateLink.href}
-          noScroll
-          class={styles.donateButton}
-        >
-          {donateLink.label}
-        </A>
+        <div class={styles.paymentButtons}>
+          <For each={paymentPageLinks}>
+            {(link) => (
+              <A
+                href={link.href}
+                noScroll
+                // <A> sets aria-current="page" on the page you're on; the
+                // stylesheet marks that button.
+                class={styles.paymentButton}
+              >
+                {link.label}
+              </A>
+            )}
+          </For>
+        </div>
       </div>
     </header>
   );

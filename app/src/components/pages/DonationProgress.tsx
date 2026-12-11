@@ -1,10 +1,10 @@
 import type { Component } from 'solid-js';
 import { For, Match, Show, Switch, createSignal, onMount } from 'solid-js';
 
-import type { DonationProgress as DonationProgressData } from '../../../worker/donationProgress';
+import type { DonationProgress as DonationProgressData } from '../../worker/donationProgress';
 import styles from './DonationProgress.module.css';
 
-// Integration 3: the campaign's real amount raised toward its goal, and its
+// The donation form's real amount raised toward its goal, and its
 // latest gifts (amount and date only), from /api/donation-progress. The route
 // caches for 5 minutes, so a new gift shows up within about that long.
 //

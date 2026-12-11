@@ -15,7 +15,8 @@ import { structuredDataScript } from './seo/structuredData';
 // StaticRouter rather than MemoryRouter: MemoryRouter installs the native link
 // and popstate handlers on mount, which reach for document and throw under
 // renderToString. StaticRouter skips all of that and just resolves one URL.
-// "/" is the only route anyway — App's single route is a catch-all.
+// Only "/" is prerendered: the catch-all route, the scrolling home page. The
+// Join, Renew and Donate pages are rendered in the browser (src/index.tsx).
 //
 // StaticRouter is called as a plain function, not as <StaticRouter />. Solid
 // adds a level to the hydration keys for every component, and in the browser

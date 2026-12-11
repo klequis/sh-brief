@@ -52,19 +52,27 @@ export function formatMailingAddress(address: MailingAddress): string {
 // "id" is the id of the <section> the link scrolls to, which the scroll-spy in
 // the header needs to map a scroll position back to a link. Keep this array in
 // the same order the sections appear in Sections.tsx — createActiveSection
-// walks it top to bottom.
+// walks it top to bottom. These are the pills in the header.
 export const sectionLinks = [
   { label: 'Home', href: '/', id: 'home' },
   { label: 'About Us', href: '/about-us', id: 'about-us' },
   { label: 'About Humanism', href: '/about-humanism', id: 'about-humanism' },
-  { label: 'Membership', href: '/membership', id: 'membership' },
-  { label: 'Donate', href: '/donate', id: 'donate' },
   { label: 'Contact', href: '/contact', id: 'contact' },
 ];
 
-// Donate is a button on the right of the header, not a pill in the menu, so it
-// reads as something to do rather than one more section to read.
-export const donateLink = sectionLinks.find((link) => link.id === 'donate')!;
+// Join, Renew and Donate: each is a page of its own (App.tsx), not a section
+// of the scrolling page. They are buttons on the right of the header, like the
+// "Join | Renew | Donate" links on the old Wild Apricot site, so they read as
+// things to do rather than more sections to read.
+export const paymentPageLinks = [
+  { label: 'Join', href: '/join', id: 'join' },
+  { label: 'Renew', href: '/renew', id: 'renew' },
+  { label: 'Donate', href: '/donate', id: 'donate' },
+] as const;
 
-/** The pill menu in the header: every section except Donate. */
-export const navLinks = sectionLinks.filter((link) => link !== donateLink);
+export type PaymentPageId = (typeof paymentPageLinks)[number]['id'];
+
+/** Whether a router pathname ("/join") is one of the three payment pages. */
+export function isPaymentPagePath(pathname: string): boolean {
+  return paymentPageLinks.some((link) => link.href === pathname);
+}
