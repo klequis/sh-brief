@@ -22,10 +22,7 @@ Via):
 - Front Porch Tune-up: decide whether to cite p.21 next to the "several aren't
   out to family or employers" example.
 - Push `redesign-01` and `redesign-02`, or keep them local? (Open questions)
-- Zeffy integration 3 (chosen 2026-11-15): before it goes live, choose the
-  campaign ("Text Campaign" is the test one and takes real money), confirm
-  the wording and the latest-gifts list, then say when to merge into `main`.
-  See `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+- Zeffy, `feat/zeffy-integration_1` (the branch going forward since 2026-12-11): before it goes live, choose the campaign ("Text Campaign" is the test one and takes real money) and confirm the wording, then say when to merge into `main`. See `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ## In progress
 
@@ -37,10 +34,7 @@ Via):
   11-step plan in `~/Docs/sh-brief-docs/front-porch-tune-up/fabel-front-pourch-tune-up.md`:
   split the README into worksheet, design notes and tool spec; add the
   Being found section; then the prompt pack and dry runs. See section 2.
-- Zeffy integration: going forward with integration 3, live progress from the
-  Zeffy API (`feat/zeffy-integration_3`). All three branches and their
-  preview URLs are kept. Waiting on Carl before the merge into `main`. See
-  `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
+- Zeffy integration: `feat/zeffy-integration_1` is the branch going forward (decided 2026-12-11). Despite its name, it contains integration 3 (live progress from the Zeffy API) plus the newer Donate-section work. The old integration 3 branch and the two example sites (membership, yearly donation) were renamed `zz-feat/zeffy-integration_3`, `zz-feat/zeffy-integration_3_membership` and `zz-feat/zeffy-integration_3_yearly-donation`, locally and on GitHub, and are set aside. Waiting on Carl before the merge into `main`. See `~/Docs/sh-brief-docs/payment-system/zeffy-implementation/zeffy-integration-remaining-work.md`.
 
 ---
 
