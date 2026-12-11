@@ -21,17 +21,14 @@ export const zeffyMembershipCampaign = {
     'https://api.zeffy.com/share-kit/d2c2dd27-f178-4486-90c4-cd32fb0b535c/qr-code.png',
 };
 
-// PLACEHOLDER until Carl creates the real donation form (one-time and monthly
-// gifts) in Zeffy. For now this is the old "Donation Campaign", which still has
-// Zeffy's sample text and is due to be archived. Replace all four values with
-// the new form's.
+/** "Support Stanislaus Humanists": one-time and monthly gifts. */
 export const zeffyDonationCampaign = {
-  campaignTitle: 'Donation Campaign',
+  campaignTitle: 'Support Stanislaus Humanists',
   /** The campaign's id in the Zeffy API, used by /api/donation-progress. */
-  campaignId: 'e4eec091-32f9-477d-af20-47421ed4c53a',
+  campaignId: '13cbfe05-049e-4728-811f-fe334a91c340',
   /** Public donation form. The QR code below points here too. */
-  zeffyFormUrl: 'https://www.zeffy.com/donation-form/text-campaign',
+  zeffyFormUrl: 'https://www.zeffy.com/donation-form/support-stanislaus-humanists',
   /** PNG served by Zeffy, ready to print. */
   qrCodeImageUrl:
-    'https://api.zeffy.com/share-kit/e4eec091-32f9-477d-af20-47421ed4c53a/qr-code.png',
+    'https://api.zeffy.com/share-kit/13cbfe05-049e-4728-811f-fe334a91c340/qr-code.png',
 };
